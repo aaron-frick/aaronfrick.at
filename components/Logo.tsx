@@ -43,12 +43,13 @@ export function Lion({
 export function Logo() {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span className="block">
+      {/* Unter 430 px fehlt im Header der Platz: dann nur die Wortmarke –
+          der Name bleibt lesbar, der feine Stich des Löwen wäre dort nur Brei */}
+      <span className="block max-[429px]:hidden">
         <Lion className="h-7 w-auto" />
       </span>
-      {/* Unter 430 px fehlt im Header der Platz: dann nur der Löwe */}
       <span className="h-5 w-px bg-line max-[429px]:hidden" aria-hidden="true" />
-      <Wordmark className="text-lg leading-none max-[429px]:hidden" />
+      <Wordmark className="text-lg leading-none" />
     </span>
   );
 }

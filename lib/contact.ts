@@ -6,7 +6,7 @@ export const contactSchema = z.object({
     .trim()
     .min(2, { error: "Bitte Namen angeben." })
     .max(120, { error: "Der Name ist zu lang." }),
-  email: z.email({ error: "Bitte gültige E-Mail angeben." }).max(200),
+  email: z.email({ error: "Bitte E-Mail im Format name@firma.at angeben." }).max(200),
   message: z
     .string()
     .trim()

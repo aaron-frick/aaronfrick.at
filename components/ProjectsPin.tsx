@@ -57,15 +57,24 @@ export function ProjectsPin({ projects }: { projects: Project[] }) {
         if (i === 0) t = Math.max(0, t);
         if (i === n - 1) t = Math.min(0, t);
         const d = Math.abs(t);
-        // Plateau bis d = 0.25, dann Überblendung bis d = 0.75: an der Grenze
-        // zweier Projekte (d = 0.5) sind beide halb sichtbar.
-        const f = Math.min(1, Math.max(0, (d - 0.25) / 0.5));
-        const e = f * f * (3 - 2 * f);
-        el.style.opacity = (1 - e).toFixed(3);
-        el.style.filter = e > 0.001 ? `blur(${(e * 10).toFixed(2)}px)` : "";
-        el.style.transform = `translate3d(0, ${(-Math.sign(t) * e * 6).toFixed(2)}vh, 0)`;
+        const ease = (x: number) => x * x * (3 - 2 * x);
+        // Bilder: Überblendung zwischen d = 0.25 und 0.75 – nie ein leerer Bildschirm.
+        const img = ease(Math.min(1, Math.max(0, (d - 0.25) / 0.5)));
+        // Text: nacheinander statt übereinander – der alte ist bei d = 0.5 weg,
+        // erst danach kommt der neue. Nie zwei Titel gleichzeitig.
+        const txt = ease(Math.min(1, Math.max(0, (d - 0.25) / 0.25)));
+        const media = el.querySelector<HTMLElement>("[data-pin-media]");
+        const copy = el.querySelector<HTMLElement>("[data-pin-copy]");
+        // Spätere Projekte liegen oben: Das kommende Bild blendet über dem
+        // stehenden ein, das gehende bleibt darunter voll sichtbar, bis es
+        // verdeckt ist – kein Grauschleier aus zwei halbtransparenten Bildern.
+        if (media) media.style.opacity = t > 0 ? (img < 1 ? "1" : "0") : (1 - img).toFixed(3);
+        if (copy) {
+          copy.style.opacity = (1 - txt).toFixed(3);
+          copy.style.transform = `translate3d(0, ${(-Math.sign(t) * txt * 1.5).toFixed(2)}rem, 0)`;
+        }
         // Unsichtbare Projekte fangen keine Klicks ab, bleiben aber fokussierbar.
-        el.style.pointerEvents = e > 0.5 ? "none" : "";
+        el.style.pointerEvents = txt > 0.5 ? "none" : "";
       });
     };
     const onScroll = () => {
@@ -91,7 +100,12 @@ export function ProjectsPin({ projects }: { projects: Project[] }) {
       delete section.dataset.pin;
       section.removeAttribute("data-pin-active");
       section.style.height = "";
-      items.forEach((el) => el?.removeAttribute("style"));
+      items.forEach((el) => {
+        el?.removeAttribute("style");
+        el?.querySelectorAll("[data-pin-media], [data-pin-copy]").forEach((c) =>
+          c.removeAttribute("style"),
+        );
+      });
     };
   }, [projects.length]);
 
@@ -121,7 +135,7 @@ export function ProjectsPin({ projects }: { projects: Project[] }) {
               className="pin-item"
             >
               <div className="mx-auto grid w-full max-w-page items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="border border-line lg:order-last lg:col-span-7">
+                <div data-pin-media className="border border-line lg:order-last lg:col-span-7">
                   <Image
                     src={p.image}
                     alt={p.imageAlt}
@@ -130,7 +144,7 @@ export function ProjectsPin({ projects }: { projects: Project[] }) {
                     className="aspect-[16/10] max-h-[30svh] w-full object-cover object-top lg:max-h-none"
                   />
                 </div>
-                <div className="lg:col-span-5">
+                <div data-pin-copy className="lg:col-span-5">
                   <h3 className="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
                     {p.name}
                   </h3>
@@ -141,11 +155,26 @@ export function ProjectsPin({ projects }: { projects: Project[] }) {
                     href={p.url}
                     target="_blank"
                     rel="noopener"
-                    className="mt-6 inline-block border-b border-fg pb-0.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent sm:mt-8"
+                    className="group mt-6 inline-flex items-center gap-1.5 border-b border-fg pb-0.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent sm:mt-8"
                   >
                     {p.url.replace("https://", "")}
+                    {/* Externer Link: Pfeil nach rechts oben */}
+                    <svg
+                      viewBox="0 0 12 12"
+                      className="size-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3.5 8.5l5-5M4.5 3.5h4v4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                     <span className="sr-only"> (öffnet in neuem Tab)</span>
-                  </a>{" "}
+                  </a>
                 </div>
               </div>
             </li>

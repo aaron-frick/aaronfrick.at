@@ -4,10 +4,10 @@ import { site } from "@/lib/site";
 /** Footer auf allen Seiten: Herkunft und Rechtliches. Kontakt steht als eigener Abschnitt auf der Startseite. */
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-bg text-fg">
+    <footer className="site-footer relative z-10 bg-bg text-fg">
       <div className="mx-auto max-w-page px-gutter">
-        <div className="flex flex-col gap-4 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>Made in Austria</p>
+        <div className="site-footer-bar flex flex-col gap-4 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>Gemacht in Vorarlberg</p>
           <nav aria-label="Rechtliches">
             <ul className="-my-2 flex gap-6">
               <li>

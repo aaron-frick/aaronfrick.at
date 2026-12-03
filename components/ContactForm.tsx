@@ -13,6 +13,11 @@ const fieldClass =
 const labelClass = "text-sm font-medium text-muted";
 
 const fields: ContactFields[] = ["name", "email", "message"];
+const fieldLabels: Record<ContactFields, string> = {
+  name: "Name",
+  email: "E-Mail",
+  message: "Nachricht",
+};
 
 type Errors = Partial<Record<ContactFields, string>>;
 
@@ -119,13 +124,13 @@ export function ContactForm() {
   const describedBy = (f: ContactFields, extra?: string) =>
     [extra, err(f) ? `${f}-error` : undefined].filter(Boolean).join(" ") || undefined;
 
-  const fieldProps = (f: ContactFields) => ({
+  const fieldProps = (f: ContactFields, hint?: string) => ({
     id: f,
     name: f,
     required: true,
     defaultValue: state.values?.[f],
     "aria-invalid": Boolean(err(f)),
-    "aria-describedby": describedBy(f),
+    "aria-describedby": describedBy(f, hint),
     onBlur: (e: { currentTarget: { value: string } }) => onBlur(f, e.currentTarget.value),
     onInput: (e: { currentTarget: { value: string } }) => onInput(f, e.currentTarget.value),
   });
@@ -157,10 +162,12 @@ export function ContactForm() {
         <label htmlFor="message" className={labelClass}>
           Nachricht
         </label>
+        <p id="message-hint" className="mt-1 text-sm text-muted">
+          Was soll die Software können, für wen, bis wann?
+        </p>
         <textarea
-          {...fieldProps("message")}
+          {...fieldProps("message", "message-hint")}
           rows={5}
-          placeholder="Was soll die Software können, für wen, bis wann?"
           className={`${fieldClass} resize-y`}
         />
         <FieldError id="message-error">{err("message")}</FieldError>
@@ -174,13 +181,30 @@ export function ContactForm() {
 
       <div className="grid gap-4">
         <p role="alert" className="text-sm font-medium text-error empty:hidden">
-          {errorCount > 0
-            ? errorCount === 1
-              ? "Bitte 1 Feld prüfen."
-              : `Bitte ${errorCount} Felder prüfen.`
-            : state.status === "error"
-              ? state.message
-              : null}
+          {errorCount > 0 ? (
+            <>
+              Bitte prüfen:{" "}
+              {fields
+                .filter((f) => err(f))
+                .map((f, i, list) => (
+                  <span key={f}>
+                    <a
+                      href={`#${f}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document.getElementById(f)?.focus();
+                      }}
+                      className="underline underline-offset-4"
+                    >
+                      {fieldLabels[f]}
+                    </a>
+                    {i < list.length - 1 ? ", " : null}
+                  </span>
+                ))}
+            </>
+          ) : state.status === "error" ? (
+            state.message
+          ) : null}
         </p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <button
@@ -197,7 +221,7 @@ export function ContactForm() {
             </span>
           </button>
           <p className="max-w-[44ch] text-sm text-pretty text-muted">
-            Antwort innerhalb von zwei Werktagen. Ihre Angaben nutze ich nur für Ihre Anfrage (
+            Ihre Angaben nutze ich nur für Ihre Anfrage (
             <Link
               href="/datenschutz"
               className="underline underline-offset-4 transition-colors hover:text-fg"

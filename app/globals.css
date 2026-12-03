@@ -46,7 +46,8 @@
   --line: color-mix(in srgb, var(--brand-weiss) 18%, transparent);
   --line-strong: var(--brand-weiss);
   --on-accent: var(--brand-navy);
-  --outro-bg: var(--brand-navy);
+  /* eigene, etwas hellere Navy-Fläche, damit das Outro auch dunkel ein „Blatt“ ist */
+  --outro-bg: color-mix(in srgb, var(--brand-navy) 70%, var(--brand-stahl));
   --outro-ink: var(--brand-weiss);
   --error: #f2a59c;
 
@@ -185,6 +186,19 @@
 :root[data-cover-active] .site-header {
   transform: translateY(-105%);
 }
+/* Tastatur: bekommt etwas im Header den Fokus, ist er sichtbar */
+:root[data-cover-active] .site-header:focus-within {
+  transform: none;
+}
+
+/* Startseite: Footer liegt auf dem Papier der Unterschrift – ein Abschluss-Blatt */
+:root:has(.signature-outro) .site-footer {
+  background-color: var(--outro-bg);
+  color: var(--outro-ink);
+}
+:root:has(.signature-outro) .site-footer-bar {
+  border-top-color: transparent;
+}
 
 /* Vorhang: weiche Oberkante statt hartem Rand über dem Cover */
 .curtain::before {
@@ -295,7 +309,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  will-change: transform, opacity, filter;
+  will-change: transform;
 }
 
 /* ------------------------------------------------------------------ */

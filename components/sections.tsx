@@ -72,15 +72,15 @@ export function About() {
             betreut.
           </p>
           <p className="mt-6 max-w-prose text-pretty text-muted">
-            Mit Frick. mache ich das jetzt auch für Betriebe in Vorarlberg und im DACH-Raum –
-            Software, die so durchdacht ist wie ein eigenes Produkt. Ein Ansprechpartner, von der
-            ersten Idee bis zum laufenden Betrieb.
+            Mit Frick. mache ich das jetzt auch für andere Betriebe – Software, die so durchdacht
+            ist wie ein eigenes Produkt. Ein Ansprechpartner, von der ersten Idee bis zum laufenden
+            Betrieb.
           </p>
           <Link
             href="/#kontakt"
             className="group mt-8 inline-flex items-center gap-3 border-b-2 border-fg pb-1 font-semibold transition-colors hover:border-accent hover:text-accent"
           >
-            Ähnliches vor? Schreiben Sie mir
+            Sie planen etwas Ähnliches? Schreiben Sie mir
             <span
               aria-hidden="true"
               className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
@@ -94,7 +94,6 @@ export function About() {
           <Fact label="Sitz">
             {site.location.city}, {site.location.region}
           </Fact>
-          <Fact label="Antwort">Innerhalb von zwei Werktagen</Fact>
         </dl>
       </div>
     </Section>
