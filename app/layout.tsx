@@ -51,14 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // data-scroll-behavior: Next.js schaltet das sanfte Scrollen (globals.css)
-    // bei Seitenwechseln ab, damit Sprungziele exakt getroffen werden.
-    <html
-      lang="de-AT"
-      className={inter.variable}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang="de-AT" className={inter.variable} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <a

@@ -46,8 +46,9 @@ export function Logo() {
       <span className="block">
         <Lion className="h-7 w-auto" />
       </span>
-      <span className="h-5 w-px bg-line" aria-hidden="true" />
-      <Wordmark className="text-lg leading-none" />
+      {/* Unter 390 px fehlt im Header der Platz: dann nur der Löwe */}
+      <span className="h-5 w-px bg-line max-[389px]:hidden" aria-hidden="true" />
+      <Wordmark className="text-lg leading-none max-[389px]:hidden" />
     </span>
   );
 }

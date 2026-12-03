@@ -1,6 +1,6 @@
 import { Cover } from "@/components/Cover";
 import { Hero } from "@/components/Hero";
-import { About, Projects } from "@/components/sections";
+import { About, Contact, Projects } from "@/components/sections";
 import { SignatureOutro } from "@/components/SignatureOutro";
 
 export default function Home() {
@@ -12,6 +12,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <About />
+        <Contact />
         <SignatureOutro />
       </div>
     </>

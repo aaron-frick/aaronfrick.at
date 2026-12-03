@@ -39,7 +39,7 @@ export function Section({ id, label, title, children, tone = "default" }: Sectio
 /** Info als Label · Wert (Guidelines: „Infos als Label Wert“). */
 export function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-t border-line py-4">
+    <div className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-line py-4">
       <dt className="label text-muted">{label}</dt>
       <dd className="font-medium">{children}</dd>
     </div>

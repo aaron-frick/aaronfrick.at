@@ -7,12 +7,19 @@ import { useTheme } from "next-themes";
  * dadurch gibt es kein Flackern und keinen Hydration-Unterschied.
  */
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, systemTheme, setTheme } = useTheme();
+
+  // Entspricht die neue Wahl der Systemeinstellung, wieder dem System folgen –
+  // so führt ein zweiter Klick zurück zu „automatisch“.
+  const toggle = () => {
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    setTheme(next === systemTheme ? "system" : next);
+  };
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={toggle}
       className="-m-2 inline-flex size-10 items-center justify-center text-fg transition-colors hover:text-accent"
       aria-label="Farbschema wechseln"
       title="Hell / Dunkel"

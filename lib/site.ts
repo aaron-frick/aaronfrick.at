@@ -12,7 +12,7 @@ export const site = {
   title: "Frick. · Software aus Vorarlberg",
   slogan: "Software, die wirklich taugt.",
   description:
-    "Plattformen, Apps und Websites aus Vorarlberg – Software für Unternehmen, die nach vorne denken.",
+    "Plattformen, Apps und Websites für Betriebe in Vorarlberg und im DACH-Raum – geplant, gebaut und betreut von Aaron Frick in Feldkirch.",
   location: {
     city: "Feldkirch",
     region: "Vorarlberg",

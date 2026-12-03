@@ -20,7 +20,8 @@ export function Hero() {
         data-reveal
         className="mt-8 max-w-prose text-lg text-pretty text-muted [--reveal-delay:280ms] sm:text-xl"
       >
-        Plattformen, Apps und Websites – Software für Unternehmen, die nach vorne denken.
+        Plattformen, Apps und Websites für Betriebe in Vorarlberg und im DACH-Raum – geplant, gebaut
+        und betreut von Aaron Frick in Feldkirch.
       </p>
       <div data-reveal className="mt-10 [--reveal-delay:400ms]">
         <Link

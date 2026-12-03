@@ -10,25 +10,19 @@ export function Header() {
         <Link href="/" aria-label="Frick. – zur Startseite" className="-m-1 p-1">
           <Logo />
         </Link>
-        <nav aria-label="Hauptnavigation" className="flex items-center gap-6 sm:gap-8">
-          <ul className="hidden items-center gap-8 sm:flex">
+        <nav aria-label="Hauptnavigation" className="flex items-center gap-4 sm:gap-8">
+          <ul className="flex items-center gap-4 sm:gap-8">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm font-medium text-muted transition-colors hover:text-fg"
+                  className="inline-block py-2 text-sm font-medium text-muted transition-colors hover:text-fg"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link
-            href="/#kontakt"
-            className="text-sm font-medium text-muted transition-colors hover:text-fg sm:hidden"
-          >
-            Kontakt
-          </Link>
           <ThemeToggle />
         </nav>
       </div>
