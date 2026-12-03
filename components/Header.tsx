@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { nav } from "@/lib/site";
 import { Logo } from "./Logo";
+import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -10,19 +10,8 @@ export function Header() {
         <Link href="/" aria-label="Frick. – zur Startseite" className="-m-1 p-1">
           <Logo />
         </Link>
-        <nav aria-label="Hauptnavigation" className="flex items-center gap-4 sm:gap-8">
-          <ul className="flex items-center gap-4 sm:gap-8">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-block py-2 text-sm font-medium text-muted transition-colors hover:text-fg"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Hauptnavigation" className="flex items-center gap-3 sm:gap-8">
+          <NavLinks />
           <ThemeToggle />
         </nav>
       </div>

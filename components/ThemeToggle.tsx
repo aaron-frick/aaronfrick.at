@@ -20,10 +20,12 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="-m-2 inline-flex size-10 items-center justify-center text-fg transition-colors hover:text-accent"
-      aria-label="Farbschema wechseln"
+      className="-m-2 inline-flex size-11 items-center justify-center text-fg transition-colors hover:text-accent"
       title="Hell / Dunkel"
     >
+      {/* Name nennt das Ziel; per CSS gewählt, daher kein Hydration-Unterschied */}
+      <span className="sr-only dark:hidden">Dunkles Farbschema</span>
+      <span className="hidden dark:sr-only dark:inline">Helles Farbschema</span>
       {/* Mond: im hellen Modus sichtbar */}
       <svg
         viewBox="0 0 24 24"

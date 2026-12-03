@@ -26,7 +26,7 @@ export function Hero() {
       <div data-reveal className="mt-10 [--reveal-delay:400ms]">
         <Link
           href="/#kontakt"
-          className="group inline-flex items-center gap-3 border-b-2 border-fg pb-1 font-semibold transition-colors hover:border-accent hover:text-accent"
+          className="group inline-flex items-center gap-3 bg-fg px-7 py-4 text-lg font-semibold text-bg transition-colors hover:bg-accent hover:text-on-accent"
         >
           Projekt besprechen
           <span

@@ -35,9 +35,10 @@ export function ScrollToTop() {
     const seen = readSeen();
     const timers: number[] = [];
 
-    // Löwen-Intro neu starten (bei einer vorgehaltenen Seite ist es schon
-    // gelaufen): Klasse kurz entfernen, sobald die Seite wieder sichtbar ist.
+    // Löwen-Intro nur beim ersten Aufruf je Sitzung (neu) starten: Klasse kurz
+    // entfernen, sobald die Seite sichtbar ist. Danach steht der Löwe sofort da.
     const frame = requestAnimationFrame(() => {
+      if (seen) return;
       const lion = document.querySelector<HTMLElement>(".lion-intro");
       if (!lion) return;
       lion.classList.remove("lion-intro");

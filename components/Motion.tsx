@@ -40,7 +40,8 @@ export function Motion() {
       }
       const p = Math.min(1, Math.max(0, window.scrollY / cover.offsetHeight));
       cover.style.setProperty("--p", p.toFixed(4));
-      if (p < 0.85) root.dataset.coverActive = "";
+      // Header kommt früh dazu, sobald jemand zu scrollen beginnt
+      if (p < 0.2) root.dataset.coverActive = "";
       else delete root.dataset.coverActive;
     };
     const onScroll = () => {

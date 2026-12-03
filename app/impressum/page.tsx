@@ -65,16 +65,8 @@ export default function ImpressumPage() {
         <p>Information über die Leistungen von {site.name} und Kontaktmöglichkeit.</p>
       </section>
 
-      <section>
-        <h2>Online-Streitbeilegung</h2>
-        <p>
-          Verbraucher können Beschwerden an die Online-Streitbeilegungsplattform der EU richten:{" "}
-          <a href="https://ec.europa.eu/odr" rel="noopener">
-            ec.europa.eu/odr
-          </a>
-          . Sie können Beschwerden auch an die oben angegebene E-Mail-Adresse richten.
-        </p>
-      </section>
+      {/* Online-Streitbeilegung entfernt: Die OS-Plattform der EU wurde am
+          20.07.2025 eingestellt, die Hinweispflicht ist entfallen. */}
     </LegalPage>
   );
 }

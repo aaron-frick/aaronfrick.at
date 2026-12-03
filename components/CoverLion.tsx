@@ -14,14 +14,14 @@ export function CoverLion() {
         alt=""
         priority
         sizes="(min-width: 640px) 520px, 75vw"
-        className="h-[62svh] w-auto max-w-[80vw] object-contain dark:hidden"
+        className="h-[54svh] w-auto max-w-[80vw] object-contain dark:hidden"
       />
       {/* Dunkle Variante nur bei Bedarf laden (versteckte Bilder lädt der Browser nicht) */}
       <Image
         src={loeweHell}
         alt=""
         sizes="(min-width: 640px) 520px, 75vw"
-        className="hidden h-[62svh] w-auto max-w-[80vw] object-contain dark:block"
+        className="hidden h-[54svh] w-auto max-w-[80vw] object-contain dark:block"
       />
     </div>
   );

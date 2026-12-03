@@ -27,9 +27,11 @@
   --line: color-mix(in srgb, var(--brand-navy) 16%, transparent);
   --line-strong: var(--brand-navy);
   --on-accent: var(--brand-weiss);
-  /* Outro (Unterschrift): Vorgabe außerhalb der Brand-Palette */
-  --outro-bg: #f2f3f5;
-  --outro-ink: #0c0d0e;
+  /* Outro (Unterschrift): Navy-Tinte auf Papier */
+  --outro-bg: var(--brand-papier);
+  --outro-ink: var(--brand-navy);
+  /* Fehler: gedämpftes Ziegelrot, einzige Ergänzung zur Palette (Formularfehler) */
+  --error: #a3392f;
 
   color-scheme: light;
 }
@@ -46,6 +48,7 @@
   --on-accent: var(--brand-navy);
   --outro-bg: var(--brand-navy);
   --outro-ink: var(--brand-weiss);
+  --error: #f2a59c;
 
   color-scheme: dark;
 }
@@ -124,6 +127,7 @@
   --color-on-accent: var(--on-accent);
   --color-outro-bg: var(--outro-bg);
   --color-outro-ink: var(--outro-ink);
+  --color-error: var(--error);
 
   --color-navy: var(--brand-navy);
   --color-stahl: var(--brand-stahl);
@@ -188,7 +192,7 @@
   position: absolute;
   inset-inline: 0;
   bottom: 100%;
-  height: 40svh;
+  height: 16svh;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--bg));
 }
@@ -226,8 +230,13 @@
     transform: none;
   }
 }
+/* Zeile unter dem Löwen folgt kurz nach dem Intro */
+:root[data-intro] .cover-caption {
+  animation: rise 0.9s var(--ease-calm) 1.4s both;
+}
 @media (prefers-reduced-motion: reduce) {
-  :root[data-intro] .lion-intro {
+  :root[data-intro] .lion-intro,
+  :root[data-intro] .cover-caption {
     animation: none;
   }
 }
@@ -242,9 +251,8 @@
 }
 .pin-list {
   display: grid;
-  gap: 4rem;
+  gap: 5rem;
   margin-top: 3rem;
-  text-align: center;
 }
 .pin-section[data-pin] .pin-stage {
   position: sticky;
@@ -266,6 +274,11 @@
   top: 6rem;
   inset-inline: var(--spacing-gutter);
   z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-calm);
+}
+.pin-section[data-pin][data-pin-active] .pin-head {
+  opacity: 1;
 }
 /* Projekte exakt in der Bildschirmmitte */
 .pin-section[data-pin] .pin-list {
@@ -311,22 +324,11 @@
 
 /* ------------------------------------------------------------------ */
 /* Outro: Unterschrift (components/SignatureOutro.tsx)                 */
-/* Pfade werden per JS geschrieben; Logo + Name erscheinen bei p > 0.78*/
+/* Pfade werden per JS geschrieben                                      */
 /* ------------------------------------------------------------------ */
 
 .signature-outro[data-inked] .signature-fallback {
   display: none;
-}
-.signature-outro[data-ready] .signature-mark {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 400ms ease,
-    transform 400ms ease;
-}
-.signature-outro[data-ready][data-done] .signature-mark {
-  opacity: 1;
-  transform: none;
 }
 
 @utility label {

@@ -2,14 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { signature } from "@/lib/signature";
-import { Lion } from "./Logo";
 
 type Props = {
   /** Mittellinien in Schreibreihenfolge (je ein durchgehender Strich) */
   paths?: readonly string[];
   viewBox?: string;
-  /** Firmenname unter der Unterschrift (wird in Versalien gesetzt) */
-  name?: string;
 };
 
 /**
@@ -24,9 +21,9 @@ const OVERLAP = 0.06;
  */
 const GLIDE = 0.09;
 /** Bis hier (Scroll-Fortschritt) ist die Unterschrift vollständig geschrieben */
-const WRITE_END = 0.75;
-/** Ab hier erscheinen Logo und Name */
-const SHOW_MARK = 0.78;
+const WRITE_END = 0.85;
+/** Geschrieben wird ab hier: Oberkante der Sektion bei diesem Anteil der Bildschirmhöhe */
+const START_AT = 0.5;
 
 /**
  * Stiftdruck wie bei einer schnell geschriebenen Unterschrift (Kugelschreiber
@@ -98,23 +95,19 @@ function penOutline(el: SVGPathElement): string {
 /**
  * Scrollgesteuerte Unterschrift als Abschluss der Seite.
  *
- * Die Sektion ist ca. 240vh hoch; darin bleibt eine Fläche (sticky, 100vh)
- * in der Bildschirmmitte stehen. Der Scroll-Fortschritt p (0 = Sticky beginnt,
- * 1 = Ende der Sektion) „schreibt“ die Unterschrift – rein an die
- * Scrollposition gekoppelt, vollständig umkehrbar, keine Zeitanimation.
+ * Die Sektion ist ca. 160vh hoch; darin bleibt eine Fläche (sticky, 100vh)
+ * in der Bildschirmmitte stehen. Der Scroll-Fortschritt p (0 = Oberkante der
+ * Sektion erreicht die Bildschirmmitte, 1 = Ende der Sektion) „schreibt“ die
+ * Unterschrift – rein an die Scrollposition gekoppelt, vollständig umkehrbar,
+ * keine Zeitanimation. Das Outro zeigt nur die Unterschrift.
  *
  * Technik: Die Spitzfeder-Konturen (Flächen) werden aus den Mittellinien
  * berechnet und durch eine Maske sichtbar, in der die Mittellinien per
  * stroke-dashoffset „geschrieben“ werden.
- * Bei p > SHOW_MARK erscheinen Logo und Name (CSS-Transition 400 ms).
  *
  * Pfade ersetzen: siehe lib/signature.ts.
  */
-export function SignatureOutro({
-  paths = signature.paths,
-  viewBox = signature.viewBox,
-  name = "Frick",
-}: Props) {
+export function SignatureOutro({ paths = signature.paths, viewBox = signature.viewBox }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const strokes = paths;
@@ -134,7 +127,6 @@ export function SignatureOutro({
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       guides.forEach((el) => (el.style.strokeDashoffset = "0"));
-      section.dataset.done = "";
       return;
     }
 
@@ -164,10 +156,9 @@ export function SignatureOutro({
     };
     const target = () => {
       const rect = section.getBoundingClientRect();
-      const range = section.offsetHeight - window.innerHeight;
-      const p = range > 0 ? Math.min(1, Math.max(0, -rect.top / range)) : 1;
-      if (p > SHOW_MARK) section.dataset.done = "";
-      else delete section.dataset.done;
+      const start = window.innerHeight * START_AT;
+      const range = section.offsetHeight - window.innerHeight + start;
+      const p = range > 0 ? Math.min(1, Math.max(0, (start - rect.top) / range)) : 1;
       return Math.min(1, p / WRITE_END);
     };
 
@@ -198,7 +189,7 @@ export function SignatureOutro({
     <section
       ref={sectionRef}
       aria-label="Unterschrift"
-      className="signature-outro relative h-[240svh] bg-outro-bg text-outro-ink"
+      className="signature-outro relative h-[160svh] bg-outro-bg text-outro-ink"
     >
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center">
         <svg
@@ -249,12 +240,6 @@ export function SignatureOutro({
             ))}
           </g>
         </svg>
-        <div className="signature-mark mt-10 flex items-center gap-4 sm:mt-12">
-          <Lion className="h-11 w-auto sm:h-14" />
-          <span className="text-xl font-semibold tracking-[0.15em] uppercase sm:text-2xl">
-            {name}
-          </span>
-        </div>
       </div>
     </section>
   );
